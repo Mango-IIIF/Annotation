@@ -22,16 +22,20 @@ export const timeRange = (target: unknown): TimeRange | null => {
 };
 
 /**
- * Seconds as `m:ss`, or `h:mm:ss` from an hour. With `fraction`, any part of a
- * second is kept to the millisecond (`57:32.48`), as a time field shows it.
+ * Seconds as `m:ss`, or `h:mm:ss` from an hour. With `padHours`, always writes
+ * `HH:MM:SS` (`00:07:02`). With `fraction`, any part of a second is kept to the
+ * millisecond (`57:32.48`), as a time field shows it.
  */
-export const formatTime = (time = 0, { fraction = false } = {}): string => {
+export const formatTime = (time = 0, { fraction = false, padHours = false } = {}): string => {
   const ms = Math.max(0, Math.round((Number.isFinite(time) ? time : 0) * 1000));
   const n = fraction ? Math.floor(ms / 1000) : Math.floor(Math.max(0, time));
   const h = Math.floor(n / 3600);
   const m = Math.floor(n / 60) % 60;
   const s = String(n % 60).padStart(2, '0');
   const part = fraction && ms % 1000 ? `.${String(ms % 1000).padStart(3, '0').replace(/0+$/, '')}` : '';
+  if (padHours) {
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${s}${part}`;
+  }
   return (h ? `${h}:${String(m).padStart(2, '0')}` : String(m)) + `:${s}${part}`;
 };
 

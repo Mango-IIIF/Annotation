@@ -20,4 +20,12 @@ describe('clock times', () => {
       expect(parseTime(bad)).toBeNull();
     }
   });
+
+  it('pads hours to HH:MM:SS when padHours is true', () => {
+    expect(formatTime(0, { padHours: true })).toBe('00:00:00');
+    expect(formatTime(422, { padHours: true })).toBe('00:07:02');
+    expect(formatTime(3725, { padHours: true })).toBe('01:02:05');
+    expect(formatTime(45.5, { padHours: true, fraction: true })).toBe('00:00:45.5');
+    expect(parseTime(formatTime(422, { padHours: true }))).toBe(422);
+  });
 });
